@@ -1,0 +1,118 @@
+.section { padding: 110px 0; background: var(--bg-alt); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all .25s ease;
+  text-decoration: none;
+  display: block;
+  color: var(--text);
+}
+.card:hover {
+  box-shadow: 0 12px 40px rgba(28,28,26,.12);
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.thumbEmoji {
+  font-size: 3rem;
+  opacity: .25;
+  user-select: none;
+}
+
+.playOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(28,28,26,.3);
+  transition: background .2s;
+}
+.card:hover .playOverlay { background: rgba(45,155,143,.5); }
+
+.playBtn {
+  width: 52px; height: 52px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  transition: transform .2s;
+}
+.card:hover .playBtn { transform: scale(1.1); }
+
+.body { padding: 20px; }
+
+.wideBody {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.platform {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.titleLg { font-size: 1.4rem; margin-bottom: 12px; }
+
+.desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+.descLg { font-size: .92rem; line-height: 1.7; margin-bottom: 20px; }
+
+.viewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Wide card spans 2 cols and shows side-by-side */
+.cardWide {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cardWide .thumb { aspect-ratio: auto; min-height: 220px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .cardWide { grid-column: span 1; grid-template-columns: 1fr; }
+  .cardWide .thumb { aspect-ratio: 16/9; min-height: auto; }
+}
